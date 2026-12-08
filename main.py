@@ -263,14 +263,24 @@ def solve_all(numbers):
     Layout: T, then per case N, W, then N pairs (weight, value).
     Returns the answers as a list of ints, in input order.
     """
+    if not numbers:
+        return []
     pos = 0
     t = numbers[pos]
     pos += 1
+    if t < 0:
+        raise ValueError("case count T must not be negative")
     answers = []
     for _ in range(t):
+        if pos + 1 >= len(numbers):
+            raise ValueError("truncated input: case header missing")
         n = numbers[pos]
         capacity = numbers[pos + 1]
         pos += 2
+        if n < 0 or capacity < 0:
+            raise ValueError("N and W must not be negative")
+        if pos + 2 * n > len(numbers):
+            raise ValueError("truncated input: item lines missing")
         usable = []
         for _ in range(n):
             w = numbers[pos]
@@ -292,7 +302,7 @@ def main():
 
     numbers = list(map(int, data.split()))
     answers = solve_all(numbers)
-    out = "\n".join(str(a) for a in answers) + "\n"
+    out = "".join(f"{a}\n" for a in answers)
 
     if out_path is not None:
         # /output is a mount point: only create it and overwrite the
